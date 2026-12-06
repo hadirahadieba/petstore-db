@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>SQL Analytical Reports & Management Insights</h2>
+
+<div class="card">
+    <h3>1. Pet Stock & Average Price by Branch (LEFT JOIN + GROUP BY)</h3>
+    <table>
+        <tr><th>Branch ID</th><th>Branch Name</th><th>Location</th><th>Total Pets</th><th>Average Price (RM)</th></tr>
+        {% for row in q1 %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td><td>{{ "%.2f"|format(row[4]) }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h3>2. Vaccination Compliance & Inventory Value</h3>
+    <table>
+        <tr><th>Vaccinated Status</th><th>Pet Count</th><th>Total Inventory Value (RM)</th></tr>
+        {% for row in q2 %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ "%.2f"|format(row[2]) }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h3>3. Total Sales Revenue per Branch (4-Table JOIN)</h3>
+    <table>
+        <tr><th>Branch Name</th><th>Completed Transactions</th><th>Total Revenue (RM)</th></tr>
+        {% for row in q3 %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ "%.2f"|format(row[2]) }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h3>4. Service Popularity & Booking Count</h3>
+    <table>
+        <tr><th>Service Name</th><th>Standard Price (RM)</th><th>Total Bookings</th></tr>
+        {% for row in q4 %}
+        <tr><td>{{ row[0] }}</td><td>{{ "%.2f"|format(row[1]) }}</td><td>{{ row[2] }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h3>5. Premium Pets Priced Above Store Average (Subquery)</h3>
+    <table>
+        <tr><th>Pet ID</th><th>Pet Name</th><th>Breed/Type</th><th>Price (RM)</th></tr>
+        {% for row in q5 %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ "%.2f"|format(row[3]) }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
